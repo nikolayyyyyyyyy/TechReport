@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Services\VisitationService;
-use Illuminate\Http\Request;
 
 class VisitationController extends Controller
 {

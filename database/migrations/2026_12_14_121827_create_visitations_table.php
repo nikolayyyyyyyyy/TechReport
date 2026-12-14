@@ -12,9 +12,9 @@ return new class extends Migration {
     {
         Schema::create('visitations', function (Blueprint $table) {
             $table->id();
-            $table->string('description', 500)->nullable();
-            $table->string('logitude', 50)->nullable();
-            $table->string('latitude', 50)->nullable();
+            $table->string('description')->nullable();
+            $table->string('logitude')->nullable();
+            $table->string('latitude')->nullable();
             $table->foreignId('place_id')
                 ->nullable()
                 ->constrained('places')
