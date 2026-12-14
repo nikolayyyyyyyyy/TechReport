@@ -1,6 +1,7 @@
 <?php
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\API\v1;
 use App\Services\VisitationService;
+use App\Http\Controllers\Controller;
 
 class VisitationController extends Controller
 {
