@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\DateFormat;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable([
+    'description',
+    'logitude',
+    'latitude',
+    'place_id',
+    'condition_id',
+    'user_id'
+])]
+#[DateFormat('Y-m-d H:i:s')]
+class Visitation extends Model
+{
+    public function place(): BelongsTo
+    {
+        return $this->belongsTo(Place::class);
+    }
+
+    public function condition(): BelongsTo
+    {
+        return $this->belongsTo(Condition::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
