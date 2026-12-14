@@ -11,13 +11,12 @@ class VisitationService
     public function getVisitations(): JsonResponse
     {
         return Visitation::with([
-            'place',
-            'user',
-            'condition'
+            'place.placeType',
+            'condition',
         ])
             ->where('user_id', Auth::id())
             ->latest()
-            ->get()
+            ->paginate(20)
             ->toResourceCollection()
             ->response();
     }
@@ -27,7 +26,7 @@ class VisitationService
         $data['user_id'] = Auth::id();
 
         return Visitation::create($data)
-            ->load(['place', 'user', 'condition'])
+            ->load(['place.placeType', 'condition'])
             ->toResource()
             ->response()
             ->setStatusCode(201);

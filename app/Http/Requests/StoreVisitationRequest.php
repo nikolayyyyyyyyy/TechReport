@@ -24,10 +24,10 @@ class StoreVisitationRequest extends FormRequest
     {
         return [
             'description' => 'nullable|string|max:255',
-            'logitude' => 'nullable|numeric',
-            'latitude' => 'nullable|numeric',
-            'place_id' => 'required|exists:places,id',
-            'condition_id' => 'required|exists:conditions,id'
+            'latitude' => 'nullable|required_with:longitude|numeric|between:-90,90',
+            'longitude' => 'nullable|required_with:latitude|numeric|between:-180,180',
+            'place_id' => 'required|integer|exists:places,id',
+            'condition_id' => 'required|integer|exists:conditions,id',
         ];
     }
 }

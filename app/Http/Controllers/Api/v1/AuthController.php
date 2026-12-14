@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Services\AuthService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
@@ -14,8 +15,8 @@ class AuthController extends Controller
         return $authService->login($request->validated());
     }
 
-    public function logout(AuthService $authService): JsonResponse
+    public function logout(AuthService $authService, Request $request): JsonResponse
     {
-        return $authService->logout();
+        return $authService->logout($request);
     }
 }

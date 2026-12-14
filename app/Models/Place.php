@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
+    'name',
     'city',
     'street',
     'postal_code',
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'door',
     'floor',
     'description',
-    'place_type_id'
+    'place_type_id',
 ])]
 #[DateFormat('Y-m-d H:i:s')]
 class Place extends Model

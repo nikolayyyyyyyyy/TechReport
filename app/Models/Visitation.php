@@ -9,11 +9,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
     'description',
-    'logitude',
+    'longitude',
     'latitude',
     'place_id',
     'condition_id',
-    'user_id'
+    'user_id',
 ])]
 #[DateFormat('Y-m-d H:i:s')]
 class Visitation extends Model

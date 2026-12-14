@@ -7,7 +7,6 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-
 class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
@@ -21,13 +20,13 @@ class DatabaseSeeder extends Seeder
             'name' => 'Nikolay',
             'email' => 'nik@nik.com',
             'password' => Hash::make('password'),
-            'email_verified_at' => now()
+            'email_verified_at' => now(),
         ]);
 
         $this->call([
             ConditionsSeeder::class,
             PlaceTypeSeeder::class,
-            PlaceSeeder::class
+            PlaceSeeder::class,
         ]);
     }
 }

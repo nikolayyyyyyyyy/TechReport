@@ -4,40 +4,32 @@ namespace App\Http\Services;
 
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
 class AuthService
 {
     public function login(array $credentials): JsonResponse
     {
-        $email = $credentials['email'];
-        $password = $credentials['password'];
+        $user = User::where('email', $credentials['email'])->first();
 
-        if (User::where('email', $email)->exists() && Hash::check($password, User::where('email', $email)->first()?->password)) {
-
-            $token = User::where('email', $email)
-                ->first()
-                ->createToken('auth_token')
-                ->plainTextToken;
-
-            return response()->json(
-                [
-                    'message' => 'Login successful',
-                    'token' => $token
-                ],
-                200
-            );
+        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+            return response()->json([
+                'message' => 'Invalid credentials',
+            ], 401);
         }
 
-        return response()->json(
-            ['message' => 'Invalid credentials'],
-            401
-        );
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Login successful',
+            'token' => $token,
+        ]);
     }
 
-    public function logout(): JsonResponse
+    public function logout(Request $request): JsonResponse
     {
-        auth()->user()?->tokens()->delete();
+        $request->user()->currentAccessToken()->delete();
 
         return response()->json(
             ['message' => 'Logout successful'],

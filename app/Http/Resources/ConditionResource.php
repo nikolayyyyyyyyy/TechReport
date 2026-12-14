@@ -16,7 +16,7 @@ class ConditionResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'condition_type' => $this->condition_type
+            'condition_type' => $this->condition_type,
         ];
     }
 }

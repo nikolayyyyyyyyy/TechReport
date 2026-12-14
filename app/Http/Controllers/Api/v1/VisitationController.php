@@ -1,11 +1,11 @@
 <?php
-namespace App\Http\Controllers\API\v1;
-use App\Http\Requests\StoreVisitationRequest;
-use App\Http\Resources\VisitationCollection;
-use App\Http\Services\VisitationService;
+
+namespace App\Http\Controllers\Api\v1;
+
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreVisitationRequest;
+use App\Http\Services\VisitationService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Resources\Json\JsonResource;
 
 class VisitationController extends Controller
 {

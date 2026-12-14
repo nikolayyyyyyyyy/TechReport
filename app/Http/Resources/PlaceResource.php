@@ -16,6 +16,7 @@ class PlaceResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'name' => $this->name,
             'city' => $this->city,
             'street' => $this->street,
             'number' => $this->number,
@@ -23,7 +24,7 @@ class PlaceResource extends JsonResource
             'contact' => $this->contact,
             'door' => $this->door,
             'floor' => $this->floor,
-            'place_type' => new PlaceTypeResource($this->whenLoaded('placeType'))
+            'place_type' => new PlaceTypeResource($this->whenLoaded('placeType')),
         ];
     }
 }

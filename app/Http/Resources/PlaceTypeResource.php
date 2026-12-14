@@ -16,7 +16,7 @@ class PlaceTypeResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'place_type' => $this->place_type
+            'place_type' => $this->place_type,
         ];
     }
 }
