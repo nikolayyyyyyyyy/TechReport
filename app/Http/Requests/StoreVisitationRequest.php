@@ -27,8 +27,7 @@ class StoreVisitationRequest extends FormRequest
             'logitude' => 'nullable|numeric',
             'latitude' => 'nullable|numeric',
             'place_id' => 'required|exists:places,id',
-            'condition_id' => 'required|exists:conditions,id',
-            'user_id' => 'required|exists:users,id'
+            'condition_id' => 'required|exists:conditions,id'
         ];
     }
 }
