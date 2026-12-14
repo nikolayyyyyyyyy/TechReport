@@ -13,13 +13,13 @@ class ConditionsSeeder extends Seeder
     public function run(): void
     {
         Condition::create([
-            'condition_type' => 'good'
+            'condition_type' => 'Всичко е наред'
         ]);
         Condition::create([
-            'condition_type' => 'problem'
+            'condition_type' => 'Има проблем'
         ]);
         Condition::create([
-            'condition_type' => 'need_repair'
+            'condition_type' => 'Трябва поддръжка'
         ]);
     }
 }

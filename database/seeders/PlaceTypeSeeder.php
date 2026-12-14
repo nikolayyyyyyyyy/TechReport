@@ -13,9 +13,9 @@ class PlaceTypeSeeder extends Seeder
      */
     public function run(): void
     {
-        PlaceType::create(['place_type' => 'office']);
-        PlaceType::create(['place_type' => 'warehouse']);
-        PlaceType::create(['place_type' => 'house']);
-        PlaceType::create(['place_type' => 'store']);
+        PlaceType::create(['place_type' => 'Офис']);
+        PlaceType::create(['place_type' => 'Склад']);
+        PlaceType::create(['place_type' => 'Къща']);
+        PlaceType::create(['place_type' => 'Магазин']);
     }
 }
