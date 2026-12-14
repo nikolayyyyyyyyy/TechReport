@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Enums\ConditionType;
 use App\Models\Condition;
 use Illuminate\Database\Seeder;
 
@@ -14,13 +13,13 @@ class ConditionsSeeder extends Seeder
     public function run(): void
     {
         Condition::create([
-            'condition_type' => ConditionType::Good->value
+            'condition_type' => 'good'
         ]);
         Condition::create([
-            'condition_type' => ConditionType::Problem->value
+            'condition_type' => 'problem'
         ]);
         Condition::create([
-            'condition_type' => ConditionType::NeedRepair->value
+            'condition_type' => 'need_repair'
         ]);
     }
 }

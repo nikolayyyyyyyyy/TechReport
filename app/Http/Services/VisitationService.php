@@ -1,8 +1,18 @@
 <?php
 
-namespace App\Services;
+namespace App\Http\Services;
+
+use App\Http\Requests\StoreVisitationRequest;
+use App\Models\Visitation;
+use Illuminate\Http\JsonResponse;
 
 class VisitationService
 {
-    // Service methods for handling visitations can be added here
+    public function store(array $data): JsonResponse
+    {
+        return response()->json(
+            Visitation::create($data)->toResource(),
+            201
+        );
+    }
 }

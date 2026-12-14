@@ -12,13 +12,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[WithoutTimestamps]
 class Condition extends Model
 {
-    public function casts(): array
-    {
-        return [
-            'condition_type' => ConditionType::class
-        ];
-    }
-
     public function visitations(): HasMany
     {
         return $this->hasMany(Visitation::class);

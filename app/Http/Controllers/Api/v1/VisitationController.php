@@ -1,12 +1,14 @@
 <?php
 namespace App\Http\Controllers\API\v1;
-use App\Services\VisitationService;
+use App\Http\Requests\StoreVisitationRequest;
+use App\Http\Services\VisitationService;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
 
 class VisitationController extends Controller
 {
-    public function __construct(VisitationService $visitationService)
+    public function store(StoreVisitationRequest $request, VisitationService $visitationService): JsonResponse
     {
-        // Constructor logic can be added here if needed
+        return $visitationService->store($request->validated());
     }
 }

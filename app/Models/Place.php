@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
-use App\Enums\PlaceType;
 use Illuminate\Database\Eloquent\Attributes\DateFormat;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable([
-    'place_type',
     'city',
     'street',
     'postal_code',
@@ -17,20 +16,19 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'contact',
     'door',
     'floor',
-    'description'
+    'description',
+    'place_type_id'
 ])]
 #[DateFormat('Y-m-d H:i:s')]
 class Place extends Model
 {
-    public function casts(): array
-    {
-        return [
-            'place_type' => PlaceType::class
-        ];
-    }
-
     public function visitations(): HasMany
     {
         return $this->hasMany(Visitation::class);
+    }
+
+    public function placeType(): BelongsTo
+    {
+        return $this->belongsTo(PlaceType::class);
     }
 }

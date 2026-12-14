@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
 
         $this->call([
             ConditionsSeeder::class,
+            PlaceTypeSeeder::class,
             PlaceSeeder::class
         ]);
     }

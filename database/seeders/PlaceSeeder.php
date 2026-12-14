@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Place;
-use App\Enums\PlaceType;
 use Illuminate\Database\Seeder;
 
 class PlaceSeeder extends Seeder
@@ -14,7 +13,7 @@ class PlaceSeeder extends Seeder
     public function run(): void
     {
         Place::create([
-            'place_type' => PlaceType::Office->value,
+            'place_type_id' => 1,
             'city' => 'Шумен',
             'street' => 'ул. "Васил Левски"',
             'postal_code' => '9700',
@@ -26,7 +25,7 @@ class PlaceSeeder extends Seeder
         ]);
 
         Place::create([
-            'place_type' => PlaceType::Warehouse->value,
+            'place_type_id' => 2,
             'city' => 'Шумен',
             'street' => 'ул. "Петър Берон"',
             'postal_code' => '9700',
@@ -36,7 +35,7 @@ class PlaceSeeder extends Seeder
         ]);
 
         Place::create([
-            'place_type' => PlaceType::House->value,
+            'place_type_id' => 3,
             'city' => 'Шумен',
             'street' => 'ул. "Христо Ботев"',
             'postal_code' => '9700',
@@ -48,7 +47,7 @@ class PlaceSeeder extends Seeder
         ]);
 
         Place::create([
-            'place_type' => PlaceType::Store->value,
+            'place_type_id' => 4,
             'city' => 'Шумен',
             'street' => 'ул. "Съединение"',
             'postal_code' => '9700',
