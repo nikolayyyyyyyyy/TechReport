@@ -4,18 +4,30 @@ namespace App\Http\Controllers\Api\v1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreVisitationRequest;
-use App\Http\Services\VisitationService;
+use App\Services\VisitationService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class VisitationController extends Controller
 {
-    public function index(VisitationService $visitationService): JsonResponse
+    public function __construct(
+        private readonly VisitationService $visitationService
+    ) {}
+
+    public function index(Request $request): JsonResponse
     {
-        return $visitationService->index();
+        return $this->visitationService
+            ->index($request->user())
+            ->toResourceCollection()
+            ->response();
     }
 
-    public function store(StoreVisitationRequest $request, VisitationService $visitationService): JsonResponse
+    public function store(StoreVisitationRequest $request): JsonResponse
     {
-        return $visitationService->store($request->validated());
+        return $this->visitationService
+            ->store($request->user(), $request->validated())
+            ->toResource()
+            ->response()
+            ->setStatusCode(201);
     }
 }
