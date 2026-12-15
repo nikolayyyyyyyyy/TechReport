@@ -15,7 +15,7 @@ class UserSeeder extends Seeder
     {
         User::create([
             'name' => 'Nikolay',
-            'employee_number' => 'EMP-123465',
+            'employee_number' => 'EMP-123456',
             'password' => Hash::make('password'),
             'email_verified_at' => now(),
         ]);
