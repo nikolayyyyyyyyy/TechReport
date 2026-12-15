@@ -25,7 +25,7 @@ class VisitationResource extends JsonResource
             'condition' => new ConditionResource(
                 $this->whenLoaded('condition')
             ),
-            'created_at' => $this->created_at,
+            'created_at' => $this->created_at->format('Y-m-d H:i:s')
         ];
     }
 }

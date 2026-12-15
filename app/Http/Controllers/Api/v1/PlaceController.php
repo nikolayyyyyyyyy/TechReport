@@ -10,6 +10,6 @@ class PlaceController extends Controller
 {
     public function index(PlaceService $placeService): JsonResponse
     {
-        return $placeService->getPlaces();
+        return $placeService->index();
     }
 }

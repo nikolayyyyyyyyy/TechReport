@@ -25,6 +25,7 @@ class PlaceResource extends JsonResource
             'door' => $this->door,
             'floor' => $this->floor,
             'place_type' => new PlaceTypeResource($this->whenLoaded('placeType')),
+            'created_at' => $this->created_at->format('Y-m-d H:i:s')
         ];
     }
 }

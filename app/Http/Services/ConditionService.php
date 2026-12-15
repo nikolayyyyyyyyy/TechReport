@@ -7,7 +7,7 @@ use Illuminate\Http\JsonResponse;
 
 class ConditionService
 {
-    public function getConditions(): JsonResponse
+    public function index(): JsonResponse
     {
         return Condition::all()->toResourceCollection()->response();
     }

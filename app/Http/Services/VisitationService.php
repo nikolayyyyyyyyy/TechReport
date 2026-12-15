@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class VisitationService
 {
-    public function getVisitations(): JsonResponse
+    public function index(): JsonResponse
     {
         return Visitation::with([
             'place.placeType',

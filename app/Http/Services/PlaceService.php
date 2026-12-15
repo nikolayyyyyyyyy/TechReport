@@ -7,7 +7,7 @@ use Illuminate\Http\JsonResponse;
 
 class PlaceService
 {
-    public function getPlaces(): JsonResponse
+    public function index(): JsonResponse
     {
         return Place::with('placeType')
             ->get()

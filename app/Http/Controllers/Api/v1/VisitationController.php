@@ -11,7 +11,7 @@ class VisitationController extends Controller
 {
     public function index(VisitationService $visitationService): JsonResponse
     {
-        return $visitationService->getVisitations();
+        return $visitationService->index();
     }
 
     public function store(StoreVisitationRequest $request, VisitationService $visitationService): JsonResponse

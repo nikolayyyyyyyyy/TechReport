@@ -10,6 +10,6 @@ class ConditionController extends Controller
 {
     public function index(ConditionService $conditionService): JsonResponse
     {
-        return $conditionService->getConditions();
+        return $conditionService->index();
     }
 }
