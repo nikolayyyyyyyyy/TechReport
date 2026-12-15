@@ -11,9 +11,9 @@ class AuthService
 {
     public function login(array $credentials): JsonResponse
     {
-        $user = User::where('email', $credentials['email'])->first();
-
-        if (! $user || ! Hash::check($credentials['password'], $user->password)) {
+        $user = User::where('employee_number', $credentials['employee_number'])->first();
+        
+        if (!$user || !Hash::check($credentials['password'], $user->password)) {
             return response()->json([
                 'message' => 'Invalid credentials',
             ], 401);

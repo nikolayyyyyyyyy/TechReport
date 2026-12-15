@@ -23,8 +23,8 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => 'required|string|email|max:150',
-            'password' => 'required|string',
+            'employee_number' => 'required|string|size:10',
+            'password' => 'required|string|min:8',
         ];
     }
 }
