@@ -16,7 +16,7 @@ class VisitationService
         ])
             ->where('user_id', Auth::id())
             ->latest()
-            ->paginate(20)
+            ->paginate(10)
             ->toResourceCollection()
             ->response();
     }

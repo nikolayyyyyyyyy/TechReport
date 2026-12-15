@@ -17,8 +17,8 @@ class VisitationResource extends JsonResource
         return [
             'id' => $this->id,
             'description' => $this->description,
-            'latitude' => $this->latitude,
             'longitude' => $this->longitude,
+            'latitude' => $this->latitude,
             'place' => new PlaceResource(
                 $this->whenLoaded('place')
             ),
