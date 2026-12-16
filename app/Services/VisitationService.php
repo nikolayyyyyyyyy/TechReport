@@ -11,6 +11,13 @@ class VisitationService
     public function index(User $user): LengthAwarePaginator
     {
         return $user->visitations()
+            ->select([
+                'id',
+                'description',
+                'place_id',
+                'condition_id',
+                'created_at'
+            ])
             ->with([
                 'place.placeType',
                 'condition',
