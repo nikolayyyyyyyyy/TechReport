@@ -21,7 +21,7 @@ class AuthController extends Controller
         return response()->json([
             'message' => 'Login successful',
             'token' => $token,
-        ]);
+        ], 200);
     }
 
     public function logout(Request $request): JsonResponse
@@ -30,6 +30,6 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Logout successful',
-        ]);
+        ], 204);
     }
 }
