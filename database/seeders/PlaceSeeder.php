@@ -14,7 +14,7 @@ class PlaceSeeder extends Seeder
     {
         Place::create([
             'place_type_id' => 1,
-            'name' => 'Първо име',
+            'name' => 'Barreto',
             'city' => 'Шумен',
             'street' => 'ул. "Васил Левски"',
             'postal_code' => '9700',
@@ -27,7 +27,7 @@ class PlaceSeeder extends Seeder
 
         Place::create([
             'place_type_id' => 2,
-            'name' => 'Второ име',
+            'name' => 'Colloseum',
             'city' => 'Шумен',
             'street' => 'ул. "Петър Берон"',
             'postal_code' => '9700',
@@ -39,7 +39,7 @@ class PlaceSeeder extends Seeder
         Place::create([
             'place_type_id' => 3,
             'city' => 'Шумен',
-            'name' => 'Трето име',
+            'name' => 'Mega Dance',
             'street' => 'ул. "Христо Ботев"',
             'postal_code' => '9700',
             'number' => '7',
@@ -52,7 +52,7 @@ class PlaceSeeder extends Seeder
         Place::create([
             'place_type_id' => 4,
             'city' => 'Шумен',
-            'name' => 'Четвърто име',
+            'name' => 'Arizona',
             'street' => 'ул. "Съединение"',
             'postal_code' => '9700',
             'number' => '5',

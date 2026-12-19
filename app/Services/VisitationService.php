@@ -23,7 +23,7 @@ class VisitationService
                 'condition',
             ])
             ->latest()
-            ->paginate(10);
+            ->paginate(5);
     }
 
     public function store(User $user, array $data): Visitation
