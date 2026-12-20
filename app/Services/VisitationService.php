@@ -23,7 +23,7 @@ class VisitationService
                 'place.city',
                 'condition',
             ])
-            ->latest()
+            ->orderBy('id', 'desc')
             ->paginate(5);
     }
 

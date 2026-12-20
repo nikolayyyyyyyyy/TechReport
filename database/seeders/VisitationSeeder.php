@@ -42,7 +42,17 @@ class VisitationSeeder extends Seeder
         $conditionIds = Condition::pluck('id')->all();
 
         // 32 visitations over the last 60 days -> several pages of 5 in the app.
+        // Dates are generated first and sorted from oldest to newest, so a bigger id
+        // always means a later date (as in real use, where a visitation is saved "now").
+        $dates = [];
         for ($i = 0; $i < 32; $i++) {
+            $dates[] = now()
+                ->subDays(mt_rand(0, 60))
+                ->setTime(mt_rand(8, 18), mt_rand(0, 59));
+        }
+        usort($dates, fn ($a, $b) => $a <=> $b);
+
+        foreach ($dates as $date) {
             $place = $places->random();
             $center = self::CITY_COORDINATES[$place->city->name] ?? null;
 
@@ -59,10 +69,8 @@ class VisitationSeeder extends Seeder
             ]);
 
             // created_at is not fillable; set directly so the list has different dates.
-            $visitation->created_at = now()
-                ->subDays(mt_rand(0, 60))
-                ->setTime(mt_rand(8, 18), mt_rand(0, 59));
-            $visitation->updated_at = $visitation->created_at;
+            $visitation->created_at = $date;
+            $visitation->updated_at = $date;
             $visitation->save();
         }
     }
