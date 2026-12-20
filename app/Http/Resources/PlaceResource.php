@@ -17,16 +17,15 @@ class PlaceResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'city' => $this->city,
             'street' => $this->street,
-            'postal_code' => $this->postal_code,
             'number' => $this->number,
+            'postal_code' => $this->postal_code,
             'contact' => $this->contact,
             'door' => $this->door,
             'floor' => $this->floor,
             'description' => $this->description,
             'place_type' => new PlaceTypeResource($this->whenLoaded('placeType')),
-            'created_at' => $this->created_at->format('Y-m-d H:i:s')
+            'city' => new CityResource($this->whenLoaded("city"))
         ];
     }
 }

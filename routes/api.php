@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\v1\AuthController;
+use App\Http\Controllers\Api\v1\CityController;
 use App\Http\Controllers\Api\v1\ConditionController;
 use App\Http\Controllers\Api\v1\PlaceController;
 use App\Http\Controllers\Api\v1\VisitationController;
@@ -17,6 +18,8 @@ Route::prefix('v1')->middleware('throttle:60,1')->group(function () {
         Route::get('/places', [PlaceController::class, 'index']);
 
         Route::get('/conditions', [ConditionController::class, 'index']);
+
+        Route::get('/cities', [CityController::class, 'index']);
 
         Route::apiResource('visitations', VisitationController::class)
             ->only(['index', 'store']);

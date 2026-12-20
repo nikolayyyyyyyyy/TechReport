@@ -20,6 +20,7 @@ class VisitationService
             ])
             ->with([
                 'place.placeType',
+                'place.city',
                 'condition',
             ])
             ->latest()
@@ -32,6 +33,7 @@ class VisitationService
             ->create($data)
             ->load([
                 'place.placeType',
+                'place.city',
                 'condition',
             ]);
     }

@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable('place_type')]
-#[WithoutTimestamps]
 class PlaceType extends Model
 {
     use SoftDeletes;

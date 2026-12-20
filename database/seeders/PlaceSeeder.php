@@ -13,51 +13,51 @@ class PlaceSeeder extends Seeder
     public function run(): void
     {
         Place::create([
-            'place_type_id' => 1,
             'name' => 'Barreto',
-            'city' => 'Шумен',
             'street' => 'ул. "Васил Левски"',
-            'postal_code' => '9700',
             'number' => '14',
+            'postal_code' => '9700',
             'contact' => '+3591234567891',
             'floor' => '3',
             'door' => '14A',
             'description' => 'Офис на третия етаж в сграда с асансьор.',
+            'place_type_id' => 1,
+            'city_id' => 1
         ]);
 
         Place::create([
-            'place_type_id' => 2,
             'name' => 'Colloseum',
-            'city' => 'Шумен',
             'street' => 'ул. "Петър Берон"',
-            'postal_code' => '9700',
             'number' => '3',
+            'postal_code' => '9700',
             'contact' => '+3598723450913',
             'description' => 'Склад на първия етаж в сграда без асансьор.',
+            'place_type_id' => 2,
+            'city_id' => 1
         ]);
 
         Place::create([
-            'place_type_id' => 3,
-            'city' => 'Шумен',
             'name' => 'Mega Dance',
             'street' => 'ул. "Христо Ботев"',
-            'postal_code' => '9700',
             'number' => '7',
+            'postal_code' => '9000',
             'contact' => '+3591234467221',
             'floor' => '2',
             'door' => '7B',
             'description' => 'Жилищна сграда на втория етаж с асансьор.',
+            'place_type_id' => 3,
+            'city_id' => 2
         ]);
 
         Place::create([
-            'place_type_id' => 4,
-            'city' => 'Шумен',
             'name' => 'Arizona',
             'street' => 'ул. "Съединение"',
-            'postal_code' => '9700',
             'number' => '5',
+            'postal_code' => '1000',
             'contact' => '+3591334477891',
             'description' => 'Магазин на първия етаж в търговска сграда.',
+            'place_type_id' => 4,
+            'city_id' => 3
         ]);
     }
 }

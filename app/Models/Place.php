@@ -11,15 +11,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'name',
-    'city',
     'street',
-    'postal_code',
     'number',
+    'postal_code',
     'contact',
     'door',
     'floor',
     'description',
     'place_type_id',
+    'city_id'
 ])]
 #[DateFormat('Y-m-d H:i:s')]
 class Place extends Model
@@ -34,4 +34,10 @@ class Place extends Model
     {
         return $this->belongsTo(PlaceType::class);
     }
+
+    public function city(): BelongsTo
+    {
+        return $this->belongsTo(City::class);
+    }
+
 }
