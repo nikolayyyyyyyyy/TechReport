@@ -24,8 +24,7 @@ class SearchPlaceRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'city_id' => ['nullable', 'integer', Rule::exists('cities', 'id')->withoutTrashed()],
-            'search' => 'nullable|string|max:100',
+            'city_id' => ['required', 'integer', Rule::exists('cities', 'id')->withoutTrashed()],
         ];
     }
 }

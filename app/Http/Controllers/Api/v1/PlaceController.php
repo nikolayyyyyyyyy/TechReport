@@ -12,8 +12,7 @@ class PlaceController extends Controller
     public function index(PlaceService $placeService, SearchPlaceRequest $searchPlaceRequest): JsonResponse
     {
         return $placeService->index(
-            $searchPlaceRequest->validated('city_id'),
-            $searchPlaceRequest->validated('search')
+            $searchPlaceRequest->validated('city_id')
         )
             ->toResourceCollection()
             ->response();
