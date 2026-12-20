@@ -19,7 +19,8 @@ class DatabaseSeeder extends Seeder
             ConditionsSeeder::class,
             PlaceTypeSeeder::class,
             CitySeeder::class,
-            PlaceSeeder::class
+            PlaceSeeder::class,
+            VisitationSeeder::class,
         ]);
     }
 }
