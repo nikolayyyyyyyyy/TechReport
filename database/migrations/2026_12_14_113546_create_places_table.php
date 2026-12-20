@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('place_types', function (Blueprint $table) {
             $table->id();
             $table->string('place_type')->unique();
+            $table->softDeletes();
         });
 
         Schema::create('places', function (Blueprint $table) {
@@ -26,9 +27,9 @@ return new class extends Migration
             $table->text('description')->nullable();
             $table->foreignId('place_type_id')
                 ->nullable()
-                ->constrained('place_types')
-                ->nullOnDelete();
+                ->constrained('place_types');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(
                 [
@@ -37,9 +38,7 @@ return new class extends Migration
                     'city',
                     'street',
                     'postal_code',
-                    'number',
-                    'door',
-                    'floor',
+                    'number'
                 ],
                 'places_unique'
             );

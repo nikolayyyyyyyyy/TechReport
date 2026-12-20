@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\DateFormat;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'description',
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[DateFormat('Y-m-d H:i:s')]
 class Visitation extends Model
 {
+    use SoftDeletes;
     public function place(): BelongsTo
     {
         return $this->belongsTo(Place::class);

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreVisitationRequest extends FormRequest
 {
@@ -26,8 +27,16 @@ class StoreVisitationRequest extends FormRequest
             'description' => 'nullable|string|max:255',
             'latitude' => 'nullable|required_with:longitude|numeric|between:-90,90',
             'longitude' => 'nullable|required_with:latitude|numeric|between:-180,180',
-            'place_id' => 'required|integer|exists:places,id',
-            'condition_id' => 'required|integer|exists:conditions,id',
+            'place_id' => [
+                'required',
+                'integer',
+                Rule::exists('places', 'id')->withoutTrashed()
+            ],
+            'condition_id' => [
+                'required',
+                'integer',
+                Rule::exists('conditions', 'id')->withoutTrashed()
+            ]
         ];
     }
 }

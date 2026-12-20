@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('conditions', function (Blueprint $table) {
             $table->id();
             $table->string('condition_type')->unique();
+            $table->softDeletes();
         });
     }
 

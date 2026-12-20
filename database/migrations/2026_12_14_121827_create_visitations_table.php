@@ -18,17 +18,16 @@ return new class extends Migration
             $table->decimal('longitude', 10, 7)->nullable();
             $table->foreignId('place_id')
                 ->nullable()
-                ->constrained('places')
-                ->nullOnDelete();
+                ->constrained('places');
             $table->foreignId('condition_id')
                 ->nullable()
-                ->constrained('conditions')
-                ->nullOnDelete();
+                ->constrained('conditions');
             $table->foreignId('user_id')
                 ->nullable()
-                ->constrained('users')
-                ->nullOnDelete();
+                ->constrained('users');
             $table->timestamps();
+            $table->softDeletes();
+            $table->index(['user_id', 'created_at']);
         });
     }
 
