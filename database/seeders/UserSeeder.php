@@ -18,6 +18,6 @@ class UserSeeder extends Seeder
             'employee_number' => 'EMP-123456',
             'password' => Hash::make('password'),
             'email_verified_at' => now(),
-        ]);
+        ])->assignRole('Administrator');
     }
 }
