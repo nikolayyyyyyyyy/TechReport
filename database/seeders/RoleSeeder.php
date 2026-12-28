@@ -2,23 +2,37 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
 
 class RoleSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        Role::create([
-            'name' => 'Administrator'
-        ]);
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        Role::create([
-            'name' => 'Worker'
-        ]);
+        $permissions = [
+            'create-visitation',
+            'view-visitation'
+        ];
+
+        $visitationsPermissions = [];
+
+        foreach ($permissions as $permission) {
+            $visitationsPermissions[] = Permission::findOrCreate(
+                $permission,
+                'web'
+            );
+        }
+
+        app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+        Role::findOrCreate('Administrator', 'web')
+            ->givePermissionTo($visitationsPermissions);
+
+        Role::findOrCreate('Worker', 'web')
+            ->givePermissionTo($visitationsPermissions);
     }
 }
